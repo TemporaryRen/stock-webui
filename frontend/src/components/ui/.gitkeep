@@ -1,0 +1,9 @@
+# Placeholder for shadcn/ui components
+
+This directory will contain shadcn/ui components after running:
+- npx shadcn-ui@latest add button
+- npx shadcn-ui@latest add card
+- npx shadcn-ui@latest add dropdown-menu
+- npx shadcn-ui@latest add dialog
+
+Components will be installed as part of the setup process.

@@ -1,0 +1,60 @@
+[tool.poetry]
+name = "stock-webui-backend"
+version = "0.1.0"
+description = "Quantitative trading platform backend API"
+authors = ["Stock WebUI Team <team@example.com>"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.109.0"
+uvicorn = {extras = ["standard"], version = "^0.27.0"}
+sqlalchemy = "^2.0.25"
+alembic = "^1.13.1"
+pydantic = "^2.5.3"
+pydantic-settings = "^2.1.0"
+structlog = "^24.1.0"
+aiosqlite = "^0.19.0"
+python-dotenv = "^1.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pylint = "^3.0.3"
+mypy = "^1.8.0"
+black = "^24.1.0"
+isort = "^5.13.2"
+pre-commit = "^3.6.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.4"
+pytest-asyncio = "^0.23.3"
+pytest-cov = "^4.1.0"
+httpx = "^0.26.0"
+faker = "^22.0.0"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+asyncio_mode = "auto"
+addopts = "-v --strict-markers --tb=short --cov=src --cov-report=html --cov-report=term-missing"
+markers = [
+    "unit: Unit tests for isolated components",
+    "integration: Integration tests across multiple components",
+    "contract: Contract tests for API endpoints",
+    "slow: Tests that take more than 1 second"
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
